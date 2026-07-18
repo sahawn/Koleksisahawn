@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOLEKSI Sahawn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #A64D4D;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 20px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .profile-img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            margin-bottom: 16px;
+            animation: slideDown 0.6s ease 0.2s both;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            animation: slideDown 0.6s ease 0.3s both;
+        }
+        .bio {
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            line-height: 1.7;
+            max-width: 300px;
+            margin-bottom: 12px;
+            animation: slideDown 0.6s ease 0.4s both;
+        }
+        .visitor-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 20px;
+            animation: slideDown 0.6s ease 0.5s both;
+        }
+        .visitor-badge .eye {
+            font-size: 14px;
+        }
+        .visitor-number {
+            font-weight: 700;
+            color: #FFD700;
+        }
+        .divider {
+            width: 48px;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 1px;
+            margin-bottom: 28px;
+            animation: slideDown 0.6s ease 0.55s both;
+        }
+        .links-container {
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            animation: slideUp 0.5s ease forwards;
+        }
+        .link-card:nth-child(1) { animation-delay: 0.6s; }
+        .link-card:nth-child(2) { animation-delay: 0.7s; }
+        .link-card:nth-child(3) { animation-delay: 0.8s; }
+        .link-card:nth-child(4) { animation-delay: 0.9s; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .link-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .icon-blog { background: #FF6B35; }
+        .icon-wattpad { background: #FF5000; }
+        .icon-lynk { background: #E85D75; }
+        .icon-pdf { background: #FFB347; }
+        .link-text {
+            flex: 1;
+        }
+        .link-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .link-desc {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+        }
+        .arrow {
+            width: 20px;
+            height: 20px;
+            opacity: 0.4;
+            flex-shrink: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .link-card:hover .arrow {
+            opacity: 0.8;
+            transform: translateX(4px);
+        }
+        .footer {
+            margin-top: 36px;
+            text-align: center;
+            animation: slideUp 0.5s ease 1.0s both;
+        }
+        .footer p {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+        }
+        .footer p:last-child {
+            margin-top: 4px;
+            font-size: 10px;
+            color: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" 
+         alt="Profile" class="profile-img">
+
+    <h1 class="title">KOLEKSI Sahawn</h1>
+
+    <p class="bio">
+        ✍️ Suka nulis cerita gay | 📚<br>
+        Koleksi PDF atau special chapter favoritmu sekarang!<br>
+        ⬇️ Download lewat pilihan link di bawah gaes!
+    </p>
+
+    <div class="visitor-badge" id="visitorBadge">
+        <span class="eye">👁️</span>
+        <span>Kamu adalah pengunjung ke-</span>
+        <span class="visitor-number" id="visitorNumber">...</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="links-container">
+
+        <a href="https://pustakasahawn.blogspot.com" target="_blank" class="link-card">
+            <div class="icon-box icon-blog">📝</div>
+            <div class="link-text">
+                <div class="link-title">Pustaka Sahawn</div>
+                <div class="link-desc">Blog utama — baca cerita gratis</div>
+            </div>
+            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+        </a>
+
+        <a href="https://www.wattpad.com/user/sahawn" target="_blank" class="link-card">
+            <div class="icon-box icon-wattpad">📖</div>
+            <div class="link-text">
+                <div class="link-title">Wattpad — @sahawn</div>
+                <div class="link-desc">Koleksi cerita di Wattpad</div>
+            </div>
+            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+        </a>
+
+        <a href="https://lynk.id/shawnn" target="_blank" class="link-card">
+            <div class="icon-box icon-lynk">🔗</div>
+            <div class="link-text">
+                <div class="link-title">Lynk.id — @shawnn</div>
+                <div class="link-desc">Beranda & koleksi lengkap</div>
+            </div>
+            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+        </a>
+
+        <a href="https://lynk.id/shawnn" target="_blank" class="link-card">
+            <div class="icon-box icon-pdf">📥</div>
+            <div class="link-text">
+                <div class="link-title">Ambil E-Book PDF</div>
+                <div class="link-desc">Download koleksi PDF & special chapter</div>
+            </div>
+            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        <p>Made with ❤️ by Sahawn</p>
+        <p>© 2026 KOLEKSI Sahawn</p>
+    </div>
+
+    <script>
+        // Visitor Counter
+        (function() {
+            let count = localStorage.getItem('sahawn_visitor_count');
+            if (!count) {
+                count = Math.floor(Math.random() * 900) + 100; // Random 100-999 for first visit
+            } else {
+                count = parseInt(count) + 1;
+            }
+            localStorage.setItem('sahawn_visitor_count', count);
+
+            // Animate the number
+            const el = document.getElementById('visitorNumber');
+            let current = 0;
+            const increment = Math.ceil(count / 30);
+            const timer = setInterval(function() {
+                current += increment;
+                if (current >= count) {
+                    current = count;
+                    clearInterval(timer);
+                }
+                el.textContent = current.toLocaleString('id-ID');
+            }, 30);
+        })();
+    </script>
+
+</body>
+</html>
