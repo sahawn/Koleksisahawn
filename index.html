@@ -13,7 +13,6 @@
         :root {
             --bg-primary: #A64D4D;
             --bg-card: rgba(255,255,255,0.1);
-            --bg-card-solid: rgba(255,255,255,0.15);
             --bg-hover: rgba(255,255,255,0.2);
             --text-primary: #ffffff;
             --text-secondary: rgba(255,255,255,0.75);
@@ -190,7 +189,6 @@
             transform: translateX(4px);
         }
 
-        /* ===== POLL RESULTS SECTION ===== */
         .poll-section {
             width: 100%;
             max-width: 400px;
@@ -241,9 +239,7 @@
             margin-bottom: 12px;
         }
 
-        .poll-item {
-            margin-bottom: 10px;
-        }
+        .poll-item { margin-bottom: 10px; }
         .poll-item:last-child { margin-bottom: 0; }
 
         .poll-label {
@@ -274,7 +270,6 @@
         .bar-gold { background: linear-gradient(90deg, #FFD700, #FFAA00); }
         .bar-cyan { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
 
-        /* ===== REQUEST FORM SECTION ===== */
         .request-section {
             width: 100%;
             max-width: 400px;
@@ -301,9 +296,7 @@
             backdrop-filter: blur(10px);
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+        .form-group { margin-bottom: 20px; }
         .form-group:last-of-type { margin-bottom: 24px; }
 
         .form-label {
@@ -322,9 +315,7 @@
             gap: 8px;
         }
 
-        .radio-option {
-            position: relative;
-        }
+        .radio-option { position: relative; }
 
         .radio-option input {
             position: absolute;
@@ -391,10 +382,8 @@
             color: var(--accent);
             font-weight: 600;
         }
-
         .success-msg.show { display: block; }
 
-        /* Footer */
         .footer {
             margin-top: 40px;
             text-align: center;
@@ -416,7 +405,6 @@
         }
         .footer a:hover { color: var(--accent); }
 
-        /* Loading state */
         .loading-skeleton {
             background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
             background-size: 200% 100%;
@@ -434,10 +422,11 @@
         }
     </style>
 <base target="_blank">
+<base target="_blank">
 </head>
 <body>
 
-     <img src="https://ftlgym.com/wp-content/uploads/2026/02/young-man-training-gym-bodybuilding-1536x1024.jpg" 
+    <img src="https://ftlgym.com/wp-content/uploads/2026/02/young-man-training-gym-bodybuilding-1536x1024.jpg" 
          alt="Profile" class="profile-img">
 
     <h1 class="title">KOLEKSI Sahawn</h1>
@@ -456,9 +445,8 @@
 
     <div class="divider"></div>
 
-    <!-- LINKS -->
     <div class="links-container">
-        <a href="https://pustakasahawn.blogspot.com" target="_blank" class="link-card">
+        <a href="https://pustakasahawn.blogspot.com" class="link-card">
             <div class="icon-box icon-blog">📝</div>
             <div class="link-text">
                 <div class="link-title">Pustaka Sahawn</div>
@@ -469,7 +457,7 @@
             </svg>
         </a>
 
-        <a href="https://www.wattpad.com/user/sahawn" target="_blank" class="link-card">
+        <a href="https://www.wattpad.com/user/sahawn" class="link-card">
             <div class="icon-box icon-wattpad">📖</div>
             <div class="link-text">
                 <div class="link-title">Wattpad — @sahawn</div>
@@ -480,7 +468,7 @@
             </svg>
         </a>
 
-        <a href="https://lynk.id/shawnn" target="_blank" class="link-card">
+        <a href="https://lynk.id/shawnn" class="link-card">
             <div class="icon-box icon-lynk">🔗</div>
             <div class="link-text">
                 <div class="link-title">Lynk.id — @shawnn</div>
@@ -491,7 +479,7 @@
             </svg>
         </a>
 
-        <a href="https://lynk.id/shawnn" target="_blank" class="link-card">
+        <a href="https://lynk.id/shawnn" class="link-card">
             <div class="icon-box icon-pdf">📥</div>
             <div class="link-text">
                 <div class="link-title">Ambil E-Book PDF</div>
@@ -510,28 +498,24 @@
             <span>Hasil Request Pembaca</span>
         </div>
         <div class="poll-grid" id="pollGrid">
-            <!-- Genre -->
             <div class="poll-card">
                 <div class="poll-card-title">🎭 Genre</div>
                 <div id="genreResults">
                     <div class="poll-item"><div class="poll-label"><span class="poll-label-name">Loading...</span></div><div class="poll-bar-bg"><div class="poll-bar-fill bar-orange loading-skeleton" style="width:100%"></div></div></div>
                 </div>
             </div>
-            <!-- Setting -->
             <div class="poll-card">
                 <div class="poll-card-title">🌍 Setting</div>
                 <div id="settingResults">
                     <div class="poll-item"><div class="poll-label"><span class="poll-label-name">Loading...</span></div><div class="poll-bar-bg"><div class="poll-bar-fill bar-pink loading-skeleton" style="width:100%"></div></div></div>
                 </div>
             </div>
-            <!-- Tropes -->
             <div class="poll-card">
                 <div class="poll-card-title">💞 Tropes</div>
                 <div id="tropeResults">
                     <div class="poll-item"><div class="poll-label"><span class="poll-label-name">Loading...</span></div><div class="poll-bar-bg"><div class="poll-bar-fill bar-gold loading-skeleton" style="width:100%"></div></div></div>
                 </div>
             </div>
-            <!-- Ending -->
             <div class="poll-card">
                 <div class="poll-card-title">🎬 Ending</div>
                 <div id="endingResults">
@@ -549,7 +533,6 @@
         </div>
         <div class="request-form" id="requestForm">
             <form id="pollForm">
-                <!-- Genre -->
                 <div class="form-group">
                     <label class="form-label">Genre</label>
                     <div class="radio-group">
@@ -563,7 +546,6 @@
                     </div>
                 </div>
 
-                <!-- Setting -->
                 <div class="form-group">
                     <label class="form-label">Setting</label>
                     <div class="radio-group">
@@ -576,7 +558,6 @@
                     </div>
                 </div>
 
-                <!-- Tropes -->
                 <div class="form-group">
                     <label class="form-label">Tropes</label>
                     <div class="radio-group">
@@ -590,7 +571,6 @@
                     </div>
                 </div>
 
-                <!-- Ending -->
                 <div class="form-group">
                     <label class="form-label">Ending</label>
                     <div class="radio-group">
@@ -612,30 +592,30 @@
     </div>
 
     <div class="footer">
-        <p>Made with ❤️ by <a href="https://pustakasahawn.blogspot.com" target="_blank">Sahawn</a></p>
+        <p>Made with ❤️ by <a href="https://pustakasahawn.blogspot.com">Sahawn</a></p>
         <p>© 2026 KOLEKSI Sahawn</p>
     </div>
 
-    <!-- FIREBASE SDK -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    <!-- FIREBASE COMPAT SDK (paling stabil) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
+    <script>
         // ═══════════════════════════════════════
-        // GANTI INI DENGAN CONFIG FIREBASE KAMU
+        // FIREBASE CONFIG - SUDAH TERISI
         // ═══════════════════════════════════════
-const firebaseConfig = {
-  apiKey: "AIzaSyDoZHtTvOfocjnD3OzA-RJwrJWY8aFU8Ws",
-  authDomain: "sahawn-polling.firebaseapp.com",
-  databaseURL: "https://sahawn-polling-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "sahawn-polling",
-  storageBucket: "sahawn-polling.firebasestorage.app",
-  messagingSenderId: "438323517553",
-  appId: "1:438323517553:web:89820eec17509b695da3d0"
-};
+        const firebaseConfig = {
+            apiKey: "AIzaSyDoZHtTvOfocjnD3OzA-RJwrJWY8aFU8Ws",
+            authDomain: "sahawn-polling.firebaseapp.com",
+            projectId: "sahawn-polling",
+            storageBucket: "sahawn-polling.appspot.com",
+            messagingSenderId: "438323517553",
+            appId: "1:438323517553:web:89820eec17509b695da3d0"
+        };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
 
         // ═══════════════════════════════════════
         // VISITOR COUNTER
@@ -701,7 +681,6 @@ const app = initializeApp(firebaseConfig);
                 return;
             }
 
-            // Sort by count desc, take top 4
             const sorted = Object.entries(data)
                 .sort((a, b) => b[1] - a[1])
                 .slice(0, 4);
@@ -710,26 +689,26 @@ const app = initializeApp(firebaseConfig);
             sorted.forEach(([key, count]) => {
                 const pct = Math.round((count / total) * 100);
                 const name = labels[type][key] || key;
-                html += `
-                    <div class="poll-item">
-                        <div class="poll-label">
-                            <span class="poll-label-name">${name}</span>
-                            <span class="poll-label-count">${count}</span>
-                        </div>
-                        <div class="poll-bar-bg">
-                            <div class="poll-bar-fill ${barColors[type]}" style="width:${pct}%"></div>
-                        </div>
-                    </div>
-                `;
+                html += '<div class="poll-item">' +
+                    '<div class="poll-label">' +
+                        '<span class="poll-label-name">' + name + '</span>' +
+                        '<span class="poll-label-count">' + count + '</span>' +
+                    '</div>' +
+                    '<div class="poll-bar-bg">' +
+                        '<div class="poll-bar-fill ' + barColors[type] + '" style="width:' + pct + '%"></div>' +
+                    '</div>' +
+                '</div>';
             });
 
             container.innerHTML = html;
         }
 
         // Listen to Firestore real-time
-        onSnapshot(collection(db, "requests"), (snapshot) => {
-            // Reset
-            pollData.genre = {}; pollData.setting = {}; pollData.trope = {}; pollData.ending = {};
+        db.collection("requests").onSnapshot((snapshot) => {
+            pollData.genre = {}; 
+            pollData.setting = {}; 
+            pollData.trope = {}; 
+            pollData.ending = {};
 
             snapshot.forEach((doc) => {
                 const d = doc.data();
@@ -743,6 +722,9 @@ const app = initializeApp(firebaseConfig);
             renderResults('setting', 'settingResults');
             renderResults('trope', 'tropeResults');
             renderResults('ending', 'endingResults');
+        }, (error) => {
+            console.error("Firestore error:", error);
+            document.getElementById('genreResults').innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:12px;">Error loading data</div>';
         });
 
         // ═══════════════════════════════════════
@@ -764,7 +746,6 @@ const app = initializeApp(firebaseConfig);
                 return;
             }
 
-            // Cek apakah sudah vote (localStorage)
             if (localStorage.getItem('sahawn_poll_voted')) {
                 alert('Kamu sudah pernah vote! Satu orang satu vote ya.');
                 return;
@@ -774,8 +755,11 @@ const app = initializeApp(firebaseConfig);
             btn.textContent = 'Mengirim...';
 
             try {
-                await addDoc(collection(db, "requests"), {
-                    genre, setting, trope, ending,
+                await db.collection("requests").add({
+                    genre: genre,
+                    setting: setting,
+                    trope: trope,
+                    ending: ending,
                     timestamp: new Date(),
                     userAgent: navigator.userAgent.slice(0, 50)
                 });
@@ -786,8 +770,8 @@ const app = initializeApp(firebaseConfig);
                 document.getElementById('successMsg').classList.add('show');
 
             } catch (err) {
-                console.error(err);
-                alert('Gagal mengirim. Coba lagi ya!');
+                console.error("Submit error:", err);
+                alert('Gagal mengirim: ' + err.message);
                 btn.disabled = false;
                 btn.textContent = 'Kirim Request 🚀';
             }
