@@ -4,177 +4,440 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KOLEKSI Sahawn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #A64D4D;
+            --bg-card: rgba(255,255,255,0.1);
+            --bg-card-solid: rgba(255,255,255,0.15);
+            --bg-hover: rgba(255,255,255,0.2);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.75);
+            --text-muted: rgba(255,255,255,0.5);
+            --accent: #FFD700;
+            --accent-orange: #ff6b35;
+            --accent-pink: #E85D75;
+            --border: rgba(255,255,255,0.15);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-reading: 'Merriweather', Georgia, serif;
         }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: #A64D4D;
-            color: #ffffff;
+            font-family: var(--font-ui);
+            background: var(--bg-primary);
+            color: var(--text-primary);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 32px 20px;
+            padding: 48px 20px 32px;
             opacity: 0;
             animation: fadeIn 0.8s ease forwards;
         }
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes countUp { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        @keyframes barGrow { from { width: 0; } }
+
         .profile-img {
-            width: 96px;
-            height: 96px;
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid rgba(255,255,255,0.2);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-            margin-bottom: 16px;
+            border: 3px solid rgba(255,255,255,0.3);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
             animation: slideDown 0.6s ease 0.2s both;
         }
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+
         .title {
-            font-size: 28px;
+            font-family: var(--font-reading);
+            font-size: 32px;
             font-weight: 700;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
             animation: slideDown 0.6s ease 0.3s both;
         }
+
         .bio {
-            font-size: 14px;
-            color: rgba(255,255,255,0.8);
+            font-size: 15px;
+            color: var(--text-secondary);
             text-align: center;
             line-height: 1.7;
-            max-width: 300px;
-            margin-bottom: 12px;
+            max-width: 340px;
+            margin-bottom: 16px;
             animation: slideDown 0.6s ease 0.4s both;
         }
+
         .visitor-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 20px;
-            padding: 6px 16px;
-            font-size: 12px;
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 8px 18px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
             animation: slideDown 0.6s ease 0.5s both;
         }
-        .visitor-badge .eye {
-            font-size: 14px;
-        }
+
         .visitor-number {
-            font-weight: 700;
-            color: #FFD700;
+            font-weight: 800;
+            color: var(--accent);
+            animation: countUp 0.4s ease;
         }
+
         .divider {
-            width: 48px;
-            height: 2px;
-            background: rgba(255,255,255,0.3);
-            border-radius: 1px;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), rgba(255,255,255,0.5));
+            border-radius: 2px;
             margin-bottom: 28px;
             animation: slideDown 0.6s ease 0.55s both;
         }
+
         .links-container {
             width: 100%;
-            max-width: 380px;
+            max-width: 400px;
             display: flex;
             flex-direction: column;
             gap: 14px;
+            margin-bottom: 36px;
         }
+
         .link-card {
             display: flex;
             align-items: center;
             gap: 16px;
-            padding: 16px 20px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px;
+            padding: 18px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
             text-decoration: none;
-            color: #ffffff;
-            transition: all 0.3s ease;
+            color: var(--text-primary);
+            transition: all 0.25s ease;
             cursor: pointer;
             opacity: 0;
             animation: slideUp 0.5s ease forwards;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(10px);
         }
+
         .link-card:nth-child(1) { animation-delay: 0.6s; }
         .link-card:nth-child(2) { animation-delay: 0.7s; }
         .link-card:nth-child(3) { animation-delay: 0.8s; }
         .link-card:nth-child(4) { animation-delay: 0.9s; }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+
         .link-card:hover {
-            background: rgba(255,255,255,0.2);
-            transform: scale(1.02);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            background: var(--bg-hover);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(255,255,255,0.3);
         }
+
         .icon-box {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 20px;
             flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
         }
-        .icon-blog { background: #FF6B35; }
-        .icon-wattpad { background: #FF5000; }
-        .icon-lynk { background: #E85D75; }
-        .icon-pdf { background: #FFB347; }
-        .link-text {
-            flex: 1;
-        }
+
+        .link-card:hover .icon-box { transform: scale(1.1); }
+        .icon-blog { background: linear-gradient(135deg, #FF6B35, #FF8555); }
+        .icon-wattpad { background: linear-gradient(135deg, #FF5000, #FF7B3D); }
+        .icon-lynk { background: linear-gradient(135deg, #E85D75, #F08090); }
+        .icon-pdf { background: linear-gradient(135deg, #FFB347, #FFCC80); }
+
+        .link-text { flex: 1; }
         .link-title {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
         .link-desc {
             font-size: 12px;
-            color: rgba(255,255,255,0.6);
+            color: var(--text-muted);
         }
+
         .arrow {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             opacity: 0.4;
             flex-shrink: 0;
-            transition: opacity 0.3s ease, transform 0.3s ease;
+            transition: all 0.3s ease;
         }
         .link-card:hover .arrow {
             opacity: 0.8;
             transform: translateX(4px);
         }
-        .footer {
-            margin-top: 36px;
+
+        /* ===== POLL RESULTS SECTION ===== */
+        .poll-section {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 32px;
+            animation: slideUp 0.6s ease 1.0s both;
+        }
+
+        .poll-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+        }
+
+        .poll-header .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .poll-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .poll-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .poll-card-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .poll-item {
+            margin-bottom: 10px;
+        }
+        .poll-item:last-child { margin-bottom: 0; }
+
+        .poll-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        .poll-label-name { color: var(--text-secondary); }
+        .poll-label-count { color: var(--accent); font-weight: 700; }
+
+        .poll-bar-bg {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .poll-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.8s ease;
+            animation: barGrow 0.8s ease;
+        }
+
+        .bar-orange { background: linear-gradient(90deg, #FF6B35, #FF8555); }
+        .bar-pink { background: linear-gradient(90deg, #E85D75, #F08090); }
+        .bar-gold { background: linear-gradient(90deg, #FFD700, #FFAA00); }
+        .bar-cyan { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+
+        /* ===== REQUEST FORM SECTION ===== */
+        .request-section {
+            width: 100%;
+            max-width: 400px;
+            animation: slideUp 0.6s ease 1.1s both;
+        }
+
+        .request-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-primary);
+        }
+
+        .request-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group:last-of-type { margin-bottom: 24px; }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-option label {
+            display: inline-block;
+            padding: 8px 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .radio-option input:checked + label {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .radio-option label:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-pink));
+            border: none;
+            border-radius: 100px;
+            color: #fff;
+            font-family: var(--font-ui);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-msg {
+            display: none;
             text-align: center;
-            animation: slideUp 0.5s ease 1.0s both;
+            padding: 20px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .success-msg.show { display: block; }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            animation: slideUp 0.5s ease 1.2s both;
         }
         .footer p {
-            font-size: 11px;
-            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            color: var(--text-muted);
         }
         .footer p:last-child {
             margin-top: 4px;
-            font-size: 10px;
-            color: rgba(255,255,255,0.3);
+            font-size: 11px;
+            opacity: 0.7;
+        }
+        .footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer a:hover { color: var(--accent); }
+
+        /* Loading state */
+        .loading-skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 3px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        @media (max-width: 480px) {
+            .poll-grid { grid-template-columns: 1fr; }
+            .title { font-size: 26px; }
         }
     </style>
+<base target="_blank">
 </head>
 <body>
 
-    <img src="https://ftlgym.com/wp-content/uploads/2026/02/young-man-training-gym-bodybuilding-1536x1024.jpg" 
+     <img src="https://ftlgym.com/wp-content/uploads/2026/02/young-man-training-gym-bodybuilding-1536x1024.jpg" 
          alt="Profile" class="profile-img">
 
     <h1 class="title">KOLEKSI Sahawn</h1>
@@ -186,22 +449,22 @@
     </p>
 
     <div class="visitor-badge" id="visitorBadge">
-        <span class="eye">👁️</span>
+        <span>👁️</span>
         <span>Kamu adalah pengunjung ke-</span>
         <span class="visitor-number" id="visitorNumber">...</span>
     </div>
 
     <div class="divider"></div>
 
+    <!-- LINKS -->
     <div class="links-container">
-
         <a href="https://pustakasahawn.blogspot.com" target="_blank" class="link-card">
             <div class="icon-box icon-blog">📝</div>
             <div class="link-text">
                 <div class="link-title">Pustaka Sahawn</div>
                 <div class="link-desc">Blog utama — baca cerita gratis</div>
             </div>
-            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
             </svg>
         </a>
@@ -212,7 +475,7 @@
                 <div class="link-title">Wattpad — @sahawn</div>
                 <div class="link-desc">Koleksi cerita di Wattpad</div>
             </div>
-            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
             </svg>
         </a>
@@ -223,7 +486,7 @@
                 <div class="link-title">Lynk.id — @shawnn</div>
                 <div class="link-desc">Beranda & koleksi lengkap</div>
             </div>
-            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
             </svg>
         </a>
@@ -234,42 +497,301 @@
                 <div class="link-title">Ambil E-Book PDF</div>
                 <div class="link-desc">Download koleksi PDF & special chapter</div>
             </div>
-            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="arrow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
             </svg>
         </a>
+    </div>
 
+    <!-- POLL RESULTS -->
+    <div class="poll-section" id="pollResults">
+        <div class="poll-header">
+            <span class="live-dot"></span>
+            <span>Hasil Request Pembaca</span>
+        </div>
+        <div class="poll-grid" id="pollGrid">
+            <!-- Genre -->
+            <div class="poll-card">
+                <div class="poll-card-title">🎭 Genre</div>
+                <div id="genreResults">
+                    <div class="poll-item"><div class="poll-label"><span class="poll-label-name">Loading...</span></div><div class="poll-bar-bg"><div class="poll-bar-fill bar-orange loading-skeleton" style="width:100%"></div></div></div>
+                </div>
+            </div>
+            <!-- Setting -->
+            <div class="poll-card">
+                <div class="poll-card-title">🌍 Setting</div>
+                <div id="settingResults">
+                    <div class="poll-item"><div class="poll-label"><span class="poll-label-name">Loading...</span></div><div class="poll-bar-bg"><div class="poll-bar-fill bar-pink loading-skeleton" style="width:100%"></div></div></div>
+                </div>
+            </div>
+            <!-- Tropes -->
+            <div class="poll-card">
+                <div class="poll-card-title">💞 Tropes</div>
+                <div id="tropeResults">
+                    <div class="poll-item"><div class="poll-label"><span class="poll-label-name">Loading...</span></div><div class="poll-bar-bg"><div class="poll-bar-fill bar-gold loading-skeleton" style="width:100%"></div></div></div>
+                </div>
+            </div>
+            <!-- Ending -->
+            <div class="poll-card">
+                <div class="poll-card-title">🎬 Ending</div>
+                <div id="endingResults">
+                    <div class="poll-item"><div class="poll-label"><span class="poll-label-name">Loading...</span></div><div class="poll-bar-bg"><div class="poll-bar-fill bar-cyan loading-skeleton" style="width:100%"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REQUEST FORM -->
+    <div class="request-section">
+        <div class="request-header">
+            <span>✍️</span>
+            <span>Request Cerita Baru</span>
+        </div>
+        <div class="request-form" id="requestForm">
+            <form id="pollForm">
+                <!-- Genre -->
+                <div class="form-group">
+                    <label class="form-label">Genre</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="genre" id="g_remaja" value="remaja"><label for="g_remaja">Remaja</label></div>
+                        <div class="radio-option"><input type="radio" name="genre" id="g_dewasa" value="dewasa"><label for="g_dewasa">Dewasa</label></div>
+                        <div class="radio-option"><input type="radio" name="genre" id="g_pedesaan" value="pedesaan"><label for="g_pedesaan">Pedesaan</label></div>
+                        <div class="radio-option"><input type="radio" name="genre" id="g_metro" value="metropolitan"><label for="g_metro">Metropolitan</label></div>
+                        <div class="radio-option"><input type="radio" name="genre" id="g_supernatural" value="supernatural"><label for="g_supernatural">Supernatural</label></div>
+                        <div class="radio-option"><input type="radio" name="genre" id="g_komrom" value="komedi_romantis"><label for="g_komrom">KomRom</label></div>
+                        <div class="radio-option"><input type="radio" name="genre" id="g_cerpen" value="cerpen"><label for="g_cerpen">Cerpen</label></div>
+                    </div>
+                </div>
+
+                <!-- Setting -->
+                <div class="form-group">
+                    <label class="form-label">Setting</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="setting" id="s_sekolah" value="sekolah"><label for="s_sekolah">Sekolah</label></div>
+                        <div class="radio-option"><input type="radio" name="setting" id="s_kampus" value="kampus"><label for="s_kampus">Kampus</label></div>
+                        <div class="radio-option"><input type="radio" name="setting" id="s_kantor" value="kantor"><label for="s_kantor">Kantor</label></div>
+                        <div class="radio-option"><input type="radio" name="setting" id="s_kampung" value="kampung"><label for="s_kampung">Kampung</label></div>
+                        <div class="radio-option"><input type="radio" name="setting" id="s_kota" value="kota_besar"><label for="s_kota">Kota Besar</label></div>
+                        <div class="radio-option"><input type="radio" name="setting" id="s_dunia_fantasi" value="dunia_fantasi"><label for="s_dunia_fantasi">Dunia Fantasi</label></div>
+                    </div>
+                </div>
+
+                <!-- Tropes -->
+                <div class="form-group">
+                    <label class="form-label">Tropes</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="trope" id="t_enemies" value="enemies_to_lovers"><label for="t_enemies">Enemies to Lovers</label></div>
+                        <div class="radio-option"><input type="radio" name="trope" id="t_friends" value="friends_to_lovers"><label for="t_friends">Friends to Lovers</label></div>
+                        <div class="radio-option"><input type="radio" name="trope" id="t_grumpy" value="grumpy_sunshine"><label for="t_grumpy">Grumpy x Sunshine</label></div>
+                        <div class="radio-option"><input type="radio" name="trope" id="t_forced" value="forced_proximity"><label for="t_forced">Forced Proximity</label></div>
+                        <div class="radio-option"><input type="radio" name="trope" id="t_second" value="second_chance"><label for="t_second">Second Chance</label></div>
+                        <div class="radio-option"><input type="radio" name="trope" id="t_oppose" value="opposites_attract"><label for="t_oppose">Opposites Attract</label></div>
+                        <div class="radio-option"><input type="radio" name="trope" id="t_angst" value="slow_burn_angst"><label for="t_angst">Slow Burn + Angst</label></div>
+                    </div>
+                </div>
+
+                <!-- Ending -->
+                <div class="form-group">
+                    <label class="form-label">Ending</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="ending" id="e_hea" value="hea"><label for="e_hea">Happy Ever After</label></div>
+                        <div class="radio-option"><input type="radio" name="ending" id="e_hfn" value="hfn"><label for="e_hfn">Happy For Now</label></div>
+                        <div class="radio-option"><input type="radio" name="ending" id="e_sad" value="sad"><label for="e_sad">Sad Ending</label></div>
+                        <div class="radio-option"><input type="radio" name="ending" id="e_bitter" value="bittersweet"><label for="e_bitter">Bittersweet</label></div>
+                        <div class="radio-option"><input type="radio" name="ending" id="e_open" value="open"><label for="e_open">Open Ending</label></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Kirim Request 🚀</button>
+            </form>
+            <div class="success-msg" id="successMsg">
+                ✅ Request berhasil dikirim!<br>
+                <span style="font-size:12px;opacity:0.7">Terima kasih, vote-mu tercatat!</span>
+            </div>
+        </div>
     </div>
 
     <div class="footer">
-        <p>Made with ❤️ by Sahawn</p>
+        <p>Made with ❤️ by <a href="https://pustakasahawn.blogspot.com" target="_blank">Sahawn</a></p>
         <p>© 2026 KOLEKSI Sahawn</p>
     </div>
 
-    <script>
-        // Visitor Counter
+    <!-- FIREBASE SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // ═══════════════════════════════════════
+        // GANTI INI DENGAN CONFIG FIREBASE KAMU
+        // ═══════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "AIzaSyDoZHtTvOfocjnD3OzA-RJwrJWY8aFU8Ws",
+  authDomain: "sahawn-polling.firebaseapp.com",
+  databaseURL: "https://sahawn-polling-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "sahawn-polling",
+  storageBucket: "sahawn-polling.firebasestorage.app",
+  messagingSenderId: "438323517553",
+  appId: "1:438323517553:web:89820eec17509b695da3d0"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+        // ═══════════════════════════════════════
+        // VISITOR COUNTER
+        // ═══════════════════════════════════════
         (function() {
             let count = localStorage.getItem('sahawn_visitor_count');
-            if (!count) {
-                count = Math.floor(Math.random() * 900) + 100; // Random 100-999 for first visit
-            } else {
-                count = parseInt(count) + 1;
-            }
+            if (!count) { count = Math.floor(Math.random() * 900) + 100; }
+            else { count = parseInt(count) + 1; }
             localStorage.setItem('sahawn_visitor_count', count);
 
-            // Animate the number
             const el = document.getElementById('visitorNumber');
             let current = 0;
-            const increment = Math.ceil(count / 30);
+            const increment = Math.ceil(count / 25);
             const timer = setInterval(function() {
                 current += increment;
-                if (current >= count) {
-                    current = count;
-                    clearInterval(timer);
-                }
+                if (current >= count) { current = count; clearInterval(timer); }
                 el.textContent = current.toLocaleString('id-ID');
-            }, 30);
+            }, 40);
         })();
+
+        // ═══════════════════════════════════════
+        // POLL RESULTS - REALTIME
+        // ═══════════════════════════════════════
+        const pollData = {
+            genre: {},
+            setting: {},
+            trope: {},
+            ending: {}
+        };
+
+        const labels = {
+            genre: {
+                remaja: 'Remaja', dewasa: 'Dewasa', pedesaan: 'Pedesaan',
+                metropolitan: 'Metropolitan', supernatural: 'Supernatural',
+                komedi_romantis: 'KomRom', cerpen: 'Cerpen'
+            },
+            setting: {
+                sekolah: 'Sekolah', kampus: 'Kampus', kantor: 'Kantor',
+                kampung: 'Kampung', kota_besar: 'Kota Besar', dunia_fantasi: 'Dunia Fantasi'
+            },
+            trope: {
+                enemies_to_lovers: 'Enemies to Lovers', friends_to_lovers: 'Friends to Lovers',
+                grumpy_sunshine: 'Grumpy x Sunshine', forced_proximity: 'Forced Proximity',
+                second_chance: 'Second Chance', opposites_attract: 'Opposites Attract',
+                slow_burn_angst: 'Slow Burn + Angst'
+            },
+            ending: {
+                hea: 'HEA', hfn: 'HFN', sad: 'Sad', bittersweet: 'Bittersweet', open: 'Open'
+            }
+        };
+
+        const barColors = {
+            genre: 'bar-orange', setting: 'bar-pink', trope: 'bar-gold', ending: 'bar-cyan'
+        };
+
+        function renderResults(type, containerId) {
+            const container = document.getElementById(containerId);
+            const data = pollData[type];
+            const total = Object.values(data).reduce((a, b) => a + b, 0);
+
+            if (total === 0) {
+                container.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:12px;padding:8px 0;">Belum ada vote</div>';
+                return;
+            }
+
+            // Sort by count desc, take top 4
+            const sorted = Object.entries(data)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 4);
+
+            let html = '';
+            sorted.forEach(([key, count]) => {
+                const pct = Math.round((count / total) * 100);
+                const name = labels[type][key] || key;
+                html += `
+                    <div class="poll-item">
+                        <div class="poll-label">
+                            <span class="poll-label-name">${name}</span>
+                            <span class="poll-label-count">${count}</span>
+                        </div>
+                        <div class="poll-bar-bg">
+                            <div class="poll-bar-fill ${barColors[type]}" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Listen to Firestore real-time
+        onSnapshot(collection(db, "requests"), (snapshot) => {
+            // Reset
+            pollData.genre = {}; pollData.setting = {}; pollData.trope = {}; pollData.ending = {};
+
+            snapshot.forEach((doc) => {
+                const d = doc.data();
+                if (d.genre) pollData.genre[d.genre] = (pollData.genre[d.genre] || 0) + 1;
+                if (d.setting) pollData.setting[d.setting] = (pollData.setting[d.setting] || 0) + 1;
+                if (d.trope) pollData.trope[d.trope] = (pollData.trope[d.trope] || 0) + 1;
+                if (d.ending) pollData.ending[d.ending] = (pollData.ending[d.ending] || 0) + 1;
+            });
+
+            renderResults('genre', 'genreResults');
+            renderResults('setting', 'settingResults');
+            renderResults('trope', 'tropeResults');
+            renderResults('ending', 'endingResults');
+        });
+
+        // ═══════════════════════════════════════
+        // FORM SUBMIT
+        // ═══════════════════════════════════════
+        document.getElementById('pollForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            const btn = document.getElementById('submitBtn');
+
+            const genre = form.genre.value;
+            const setting = form.setting.value;
+            const trope = form.trope.value;
+            const ending = form.ending.value;
+
+            if (!genre || !setting || !trope || !ending) {
+                alert('Pilih semua opsi dulu ya!');
+                return;
+            }
+
+            // Cek apakah sudah vote (localStorage)
+            if (localStorage.getItem('sahawn_poll_voted')) {
+                alert('Kamu sudah pernah vote! Satu orang satu vote ya.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Mengirim...';
+
+            try {
+                await addDoc(collection(db, "requests"), {
+                    genre, setting, trope, ending,
+                    timestamp: new Date(),
+                    userAgent: navigator.userAgent.slice(0, 50)
+                });
+
+                localStorage.setItem('sahawn_poll_voted', 'true');
+
+                document.getElementById('pollForm').style.display = 'none';
+                document.getElementById('successMsg').classList.add('show');
+
+            } catch (err) {
+                console.error(err);
+                alert('Gagal mengirim. Coba lagi ya!');
+                btn.disabled = false;
+                btn.textContent = 'Kirim Request 🚀';
+            }
+        });
     </script>
 
 </body>
